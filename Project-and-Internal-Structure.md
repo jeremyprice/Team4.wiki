@@ -15,5 +15,9 @@ Meetings with Can will take place every Wednesday at 10:50 am in Can's office.
 The team will meet virtually every Monday and Friday at 11am through Unhangout, as well as Wednesday in person following the Adviser Meeting.
 ## Individual Journal Deadline
 The team is committed to submitting individual journals through Moodle by 5 pm each Tuesday evening.
+## Team Roles
+Angelica will serve as the Product Owner in the Winter Quarter.
+Richard will take the role of Scrum Master.
+John will be in charge of documentation and meeting minutes.
 ## Learning Goals
 The team would like to work on being more time effective in the winter quarter, taking initiative in making progress by more clearly defining sprint goals and deadlines.
