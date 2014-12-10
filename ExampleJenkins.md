@@ -39,3 +39,51 @@ The configuration for the build stage consists of the following items:
         echo "JOJO_BUILD_ID=$JOJO_BUILD_ID" >> ${WORKSPACE}/build.properties
 1. An email notification can be useful if the build failed (especially if this build automatically kicks off when something is committed to master).
 1. Finally, we have to pass the build parameters on to other projects when this one build successfully.  The following screenshot shows how to set that up: ![Trigger definition](http://i.imgur.com/ldGAmZZ.png)
+
+## Staging Deploy
+The main configuration for the staging deployment stage is the script.  Other fields can be identical to the build stage so long as this stage is configured as the 2nd step in the pipeline.  Note that this script uses Pyjojo to do the work, but it could easily use salt.  The script should be something like:
+
+        # This is where the jojo deployer config is stored. Managed by inf-salt.
+        export JOJODEPLOYER_CONFIG=/etc/jojodeployer_config.yaml
+        # Start env.
+        cd /usr/local/jojodeployer/
+        source bin/activate
+        # What environment do we install to?
+        environment=staging
+        projectname=ExactAbstract
+        app_buildscript=ExactAbstract
+        app_deployscript=ExactAbstract_deploy
+
+        # Put RPM in repo
+        bin/python jojodeployer/build.py createrepo --projectname ${projectname} --buildscript ${app_buildscript} --environment ${environment} --buildid ${JOJO_BUILD_ID}
+        # Install RPM on nodes.
+        bin/python jojodeployer/build.py installpackage --projectname ${projectname} --buildscript ${app_buildscript} --deployscript ${app_deployscript} --environment ${environment} --buildid ${JOJO_BUILD_ID}
+        # restart ExactAbstract
+        bin/python jojodeployer/build.py jojocommand -p ${projectname} --environment ${environment} -X POST --uri "/scripts/ExactAbstract_service" -D '{ "action" : "stop", "target" : "*" }'
+        # restart ExactAbstract
+        bin/python jojodeployer/build.py jojocommand -p ${projectname} --environment ${environment} -X POST --uri "/scripts/ExactAbstract_service" -D '{ "action" : "start", "target" : "*" }'
+
+## Production Deploy
+The final stage in the pipeline is a production deployment.  The following Jenkins configuration is helpful:
+
+1. "This build is parameterized" should be selected, and a "String Parameter" added with the value `JOJO_BUILD_ID` based on the variables in the upstream steps.
+1. The script should look something like this:
+
+        # This is where the jojo deployer config is stored. Managed by inf-salt.
+        export JOJODEPLOYER_CONFIG=/etc/jojodeployer_config.yaml
+        # Start env.
+        cd /usr/local/jojodeployer/
+        source bin/activate
+        # What environment do we install to?
+        environment=production
+        projectname=ExactAbstract
+        app_buildscript=ExactAbstract
+        app_deployscript=ExactAbstract_deploy
+        # Put RPM in repo
+        bin/python jojodeployer/build.py createrepo --projectname ${projectname} --buildscript ${app_buildscript} --environment ${environment} --buildid ${JOJO_BUILD_ID}
+        # Install RPM on nodes.
+        bin/python jojodeployer/build.py installpackage --projectname ${projectname} --buildscript ${app_buildscript} --deployscript ${app_deployscript} --environment ${environment} --buildid ${JOJO_BUILD_ID}
+        # stop
+        bin/python jojodeployer/build.py jojocommand -p ${projectname} --environment ${environment} -X POST --uri "/scripts/ExactAbstract_service" -D '{ "action" : "stop", "target" : "*" }'
+        # start
+        bin/python jojodeployer/build.py jojocommand -p ${projectname} --environment ${environment} -X POST --uri "/scripts/ExactAbstract_service" -D '{ "action" : "start", "target" : "*" }'
