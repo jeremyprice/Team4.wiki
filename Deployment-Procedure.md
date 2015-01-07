@@ -28,3 +28,9 @@ When working on any code the steps are as follows:
 
 # Notes about Deployments
 Each stage in the deployment pipeline is checkpointed by a human.  The code does not automatically deploy to staging or production, but can be deployed using Jenkins when the team is ready.
+
+# Further Code Review
+Utilizing a branch "code_review" and a pull request, Jeremy is able to give feedback as to improvements that can made to development.  This branch is to be used as feedback and comments only, and should not be merged into master at any point.
+
+# Future Testing
+With the completion of the Jenkins setup, the team will write unit tests to be integrated with commits to ensure code changes does not create obvious issues within the system.
