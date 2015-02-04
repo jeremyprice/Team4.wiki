@@ -20,3 +20,16 @@ As a learning contract for the winter quarter, the team is committed to being mo
 2. Document Upload Output Corrections - Jelly (with assistance from John as need)
 3. Abstract Delete and Search by Keyword - John
 4. Jenkins deployment to staging and production - Ricky
+
+### Outcome as of 2/2
+1. Not Complete - Efficiency issues were discovered with Term Clustering, so Jordon has been switched focus to fixing this issue.
+2. Complete - Pull request pending
+3. Complete - Waiting on pull request until output improvements are made
+4. Not Complete - Deployments to Jenkins successful, but not to Staging and Production
+
+## 2/2 - 2/15
+### Goals
+1. Term Clustering Efficiency - Jordon
+2. File Upload Save Summaries - Jelly
+3. Keyword Search Multi-Abstract Output - John
+4. Deploying from Jenkins onto Staging and Production - Ricky
